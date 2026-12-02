@@ -73,7 +73,21 @@ CUDA 사용 가능 여부에 따라 학습 장치를 자동으로 선택한다. 
 python -m pytest tests/test_m3_train.py -q
 ```
 
-TinyStories를 사용한 실제 학습과 리더보드 제출은 진행 예정이다.
+---
+
+## Leaderboard · Training Results
+
+Milestone 3에서 구현한 학습 파이프라인을 사용해 약 1,495만 파라미터의
+Transformer 언어 모델을 무작위 초기화부터 학습했다. TinyStories로
+5,000스텝 학습한 뒤, Cosmopedia 어린이 이야기를 섞어 6,000스텝을
+추가 학습했다. 어휘 크기 1,024의 byte-level BPE를 직접 학습해 사용했다.
+
+| 제출 | 공개 리더보드 점수 |
+| --- | ---: |
+| 첫 제출 | 2.1395 BPB |
+| 최종 제출 | 1.4464 BPB |
+
+BPB(bits per byte)는 낮을수록 좋다.
 
 ---
 
