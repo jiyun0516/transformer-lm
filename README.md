@@ -73,7 +73,6 @@ CUDA 사용 가능 여부에 따라 학습 장치를 자동으로 선택한다. 
 python -m pytest tests/test_m3_train.py -q
 ```
 
-<<<<<<< HEAD
 ---
 
 ## Leaderboard · Training Results
@@ -89,9 +88,17 @@ Transformer 언어 모델을 무작위 초기화부터 학습했다. TinyStories
 | 최종 제출 | 1.4464 BPB |
 
 BPB(bits per byte)는 낮을수록 좋다.
-=======
-TinyStories를 사용한 실제 학습과 리더보드 제출은 진행 예정이다.
->>>>>>> fcf8951 (docs: add capstone section to README)
+
+---
+
+## Capstone · Instruction Tuning
+
+A4 Milestone 3에서 학습한 체크포인트를 초기 모델로 사용한다. TinyStories와 초기 모델이 생성한 이야기에 동일한 전처리를 적용해, 데이터 출처가 지시 이행률에 미치는 영향을 비교한다.
+
+**Part 1 · 데이터 구성.** `starter/make.py`의 `make(story)`는 공식 `words()` 함수로 추출한 단어열에서 허용 목록에 처음 일치하는 단어를 찾아 `Animal: <animal>.` 프롬프트를 구성한다. 수업 지정 TinyStories 8,896편에서 프롬프트–이야기 쌍 4,000개를 추출했다. 채택률은 **45.0%**, 
+공식 검사 통과율은 **100%**였으며 공개 테스트 11개를 통과했다.
+
+**Part 2 · 실험 계획.** 프롬프트를 입력 문맥으로 사용하고, 이야기와 종료 토큰에 해당하는 타깃만 교차 엔트로피에 포함한다. 데이터 출처, 예제 수(1,000·4,000), 시드(0·1)를 조합한 8개 조건에서 공통 프롬프트 200개의 지시 이행률과 미세조정 전후 BPB를 비교한다. KV 캐시는 temperature 0에서 출력 일치 여부와 생성 길이별 실행 시간을 측정한다.
 
 ---
 
