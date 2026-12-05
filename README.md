@@ -73,6 +73,7 @@ CUDA 사용 가능 여부에 따라 학습 장치를 자동으로 선택한다. 
 python -m pytest tests/test_m3_train.py -q
 ```
 
+<<<<<<< HEAD
 ---
 
 ## Leaderboard · Training Results
@@ -88,6 +89,9 @@ Transformer 언어 모델을 무작위 초기화부터 학습했다. TinyStories
 | 최종 제출 | 1.4464 BPB |
 
 BPB(bits per byte)는 낮을수록 좋다.
+=======
+TinyStories를 사용한 실제 학습과 리더보드 제출은 진행 예정이다.
+>>>>>>> fcf8951 (docs: add capstone section to README)
 
 ---
 
